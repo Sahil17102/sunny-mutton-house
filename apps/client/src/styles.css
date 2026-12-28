@@ -17,3 +17,5 @@
 /* Keep the first screen readable even if an observer has not fired yet. */
 .hero.motion-reveal{opacity:1;transform:none}
 
+
+.account-auth-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:5px;margin:20px 0 17px;background:#eee5d7;border-radius:8px}.account-auth-tabs button{min-height:39px;border:0;border-radius:6px;background:transparent;color:#6c6254;font:600 12px 'Poppins',sans-serif;cursor:pointer}.account-auth-tabs button.selected{background:#fffdf9;color:#231f19;box-shadow:0 2px 8px #24180f12}.demo-otp-card{display:grid;gap:8px;margin:4px 0 16px;padding:16px;border:1px solid #d9c497;border-radius:8px;background:linear-gradient(135deg,#fff8e9,#f4ead4);text-align:center}.demo-otp-card span{font-size:9px;font-weight:700;letter-spacing:.12em;color:#795c28}.demo-otp-card strong{font:700 30px 'Poppins',sans-serif;letter-spacing:.22em;color:#75252a}.demo-otp-card small{font-size:10px;color:#766b5c}.otp-actions{display:flex;gap:10px}.otp-actions .button{flex:1;justify-content:center}.otp-resend{background:#eee6d9;color:#342b20}
