@@ -1,0 +1,11 @@
+{
+  "name": "sunny-mutton-house",
+  "private": true,
+  "workspaces": ["apps/client", "apps/backend"],
+  "scripts": {
+    "dev": "npm run dev --workspace apps/client",
+    "dev:server": "npm run dev --workspace apps/backend",
+    "build": "npm run build --workspace apps/client && npm run build --workspace apps/backend",
+    "typecheck": "npm run typecheck --workspace apps/client && npm run typecheck --workspace apps/backend"
+  }
+}

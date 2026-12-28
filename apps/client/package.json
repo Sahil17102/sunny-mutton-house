@@ -1,0 +1,8 @@
+{
+  "name": "@sunny-mutton/client",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {"dev":"vite --host 0.0.0.0", "build":"tsc -b && vite build", "typecheck":"tsc --noEmit"},
+  "dependencies": {"@vitejs/plugin-react":"latest", "@tanstack/react-query":"latest", "axios":"latest", "framer-motion":"latest", "lucide-react":"latest", "react":"latest", "react-dom":"latest", "react-hook-form":"latest", "react-hot-toast":"latest", "react-router-dom":"latest", "zod":"latest", "@reduxjs/toolkit":"latest", "react-redux":"latest"},
+  "devDependencies": {"@types/react":"latest", "@types/react-dom":"latest", "typescript":"latest", "vite":"latest", "tailwindcss":"latest", "postcss":"latest", "autoprefixer":"latest"}
+}
