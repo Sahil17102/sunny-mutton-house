@@ -22,4 +22,6 @@ Deploy `apps/backend` as a Node service using `npm install && npm run build --wo
 
 Deploy `apps/client` as a Vite static site using `npm install && npm run build --workspace apps/client`, publish `apps/client/dist`, configure SPA rewrites, and set `VITE_API_URL` to the backend URL. Set `VITE_APP_MODE=admin` and `VITE_CUSTOMER_URL` for the separate admin site.
 
+For **each** frontend static site in Render, open **Redirects/Rewrites** and add a rule with source `/*`, destination `/index.html`, and action **Rewrite**. This lets React Router handle direct visits and reloads such as `/admin` and `/menu`. Render manages this rule in the dashboard; pushing the repository alone does not add it to existing sites.
+
 Checkout currently supports cash on delivery and pickup payment. The site does not collect online payments.
