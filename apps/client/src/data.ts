@@ -36,5 +36,11 @@ export const dishes=[
 {id:'lassi',name:'Sweet Lassi',category:'Beverages',description:'Chilled Punjabi-style yogurt drink.',price:89,image:photos.table,tag:'Chilled',heat:'Mild',serves:'300 ml'}
 ];
 export type MenuDish=typeof dishes[number]&{available?:boolean;featured?:boolean;sku?:string};
-export function getCatalogDishes():MenuDish[]{try{const saved=localStorage.getItem('smh-demo-products');return saved?JSON.parse(saved) as MenuDish[]:dishes}catch{return dishes}}
-export function getCatalogCategories():string[]{try{const saved=localStorage.getItem('smh-demo-categories');return saved?JSON.parse(saved) as string[]:categoryTiles.map(c=>c.name)}catch{return categoryTiles.map(c=>c.name)}}
+export type MenuOffer={id:string;title:string;text:string;code:string;img:string;available:boolean};
+export const defaultOffers:MenuOffer[]=[{id:'family-table',title:'The Family Table',text:'A generous spread of Punjabi favourites for the people you love.',code:'FAMILY FEAST',img:photos.biryani,available:true},{id:'tandoor-edit',title:'The Tandoor Edit',text:'Kebabs, naan and a little fire-kissed goodness for your evening.',code:'WEEKEND SPECIAL',img:photos.kebab,available:true}];
+export type Catalog={items:MenuDish[];categories:{name:string;available:boolean}[];offers:MenuOffer[];version:number};
+let sharedCatalog:Catalog|null=null;
+export function setSharedCatalog(catalog:Catalog){sharedCatalog=catalog}
+export function getCatalogDishes():MenuDish[]{if(!sharedCatalog)return dishes;const enabled=new Set(sharedCatalog.categories.filter(c=>c.available).map(c=>c.name));return sharedCatalog.items.filter(d=>enabled.has(d.category))}
+export function getCatalogCategories():string[]{return sharedCatalog?sharedCatalog.categories.filter(c=>c.available).map(c=>c.name):categoryTiles.map(c=>c.name)}
+export function getCatalogOffers():MenuOffer[]{return (sharedCatalog?.offers||defaultOffers).filter(o=>o.available)}
